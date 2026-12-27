@@ -1,0 +1,9 @@
+.student-details {
+    padding-top: 10px;
+}
+
+.student-details p {
+    color: #334155;
+    font-size: 16px;
+    margin: 12px 0;
+}
