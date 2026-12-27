@@ -1,0 +1,66 @@
+.lifecycle-container {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.lifecycle-container h2 {
+    color: #1e3a8a;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.lifecycle-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.lifecycle-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1e3a8a;
+    color: white;
+    cursor: pointer;
+}
+
+.lifecycle-card {
+    background-color: #f1f5f9;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.lifecycle-card h3 {
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
+
+.lifecycle-card p {
+    font-size: 24px;
+    font-weight: bold;
+    color: #334155;
+    margin-bottom: 15px;
+}
+
+.lifecycle-card button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #16a34a;
+    color: white;
+    cursor: pointer;
+}
+
+.lifecycle-note {
+    color: #64748b;
+    text-align: center;
+    font-size: 14px;
+}
