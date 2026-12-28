@@ -1,0 +1,24 @@
+{
+  
+  "name": "day-23-typescript-fundamentals",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "basics": "node dist/basics.js",
+    "class": "node dist/class-demo.js",
+    "inheritance": "node dist/inheritance.js",
+    "interfaces": "node dist/interfaces.js",
+    "students": "node dist/student-management.js"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
+
