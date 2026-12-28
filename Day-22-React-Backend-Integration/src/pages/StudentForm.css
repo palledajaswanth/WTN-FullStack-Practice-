@@ -1,0 +1,80 @@
+.api-student-form {
+    max-width: 650px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.api-student-form h2 {
+    color: #1e3a8a;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.api-student-form fieldset {
+    border: none;
+    min-width: 0;
+}
+
+.api-student-form label {
+    display: block;
+    font-weight: bold;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.api-student-form input,
+.api-student-form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.api-student-form input[readonly] {
+    background-color: #f1f5f9;
+}
+
+.api-form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.api-student-form button {
+    background-color: #1e3a8a;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.api-student-form .form-back {
+    background-color: #64748b;
+}
+
+.api-student-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-success-message {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.form-error-message {
+    background-color: #fef2f2;
+    color: #dc2626;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}

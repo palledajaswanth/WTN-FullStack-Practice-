@@ -1,0 +1,48 @@
+.profile-page {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.profile-page h1,
+.profile-page h2 {
+    color: #1e3a8a;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-details {
+    background-color: #f1f5f9;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.profile-page p {
+    color: #334155;
+    font-size: 17px;
+    margin: 15px 0;
+}
+
+.profile-pass {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.profile-fail {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.profile-page button {
+    background-color: #1e3a8a;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin: 5px;
+    cursor: pointer;
+}
