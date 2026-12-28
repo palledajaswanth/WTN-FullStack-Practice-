@@ -1,0 +1,40 @@
+.hoc-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 25px;
+}
+
+.hoc-container > h2 {
+    color: #1e3a8a;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.hoc-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.hoc-buttons button {
+    padding: 12px 25px;
+    background-color: #1e3a8a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.hoc-buttons button:hover {
+    background-color: #2563eb;
+}
+
+.hoc-note {
+    color: #64748b;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}

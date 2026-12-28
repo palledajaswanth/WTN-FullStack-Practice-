@@ -1,0 +1,16 @@
+.courses-page {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.courses-page > h1 {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
+
+.courses-description {
+    text-align: center;
+    color: #64748b;
+}

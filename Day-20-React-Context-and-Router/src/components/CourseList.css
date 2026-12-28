@@ -1,0 +1,43 @@
+.course-list {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.course-list h2 {
+    color: #1e3a8a;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.course-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid #1e3a8a;
+}
+
+.course-card h3 {
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
+
+.course-card p {
+    color: #334155;
+    margin: 10px 0;
+}
+
+.course-count {
+    text-align: center;
+    color: #475569;
+    font-weight: bold;
+    margin-top: 25px;
+}
