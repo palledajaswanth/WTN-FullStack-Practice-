@@ -1,0 +1,50 @@
+.navbar {
+    background-color: #172554;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-links,
+.nav-auth {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    background-color: #2563eb;
+}
+
+.nav-auth span {
+    color: #dbeafe;
+    font-size: 14px;
+}
+
+.nav-auth button {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        justify-content: center;
+        padding: 15px;
+    }
+}

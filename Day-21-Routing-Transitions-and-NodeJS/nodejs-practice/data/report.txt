@@ -1,0 +1,2 @@
+Total Students: 5
+Report generated successfully.

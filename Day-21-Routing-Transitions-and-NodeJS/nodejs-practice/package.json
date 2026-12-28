@@ -1,0 +1,17 @@
+{
+    "name": "wtn-nodejs-practice",
+    "version": "1.0.0",
+    "description": "WTN Day 21 Node.js Fundamentals",
+    "main": "server.js",
+    "type": "commonjs",
+    "scripts": {
+        "start": "node server.js",
+        "basic": "node basic-server.js",
+        "modules": "node modules-demo.js",
+        "buffer": "node buffer-demo.js",
+        "file": "node file-demo.js",
+        "stream": "node stream-demo.js"
+    },
+    "author": "Shaik Abdul Kalam Azaad",
+    "license": "ISC"
+}
