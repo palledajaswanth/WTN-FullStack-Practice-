@@ -1,0 +1,215 @@
+<section class="communication-section">
+
+    <h2 class="section-title">
+        Component Communication
+    </h2>
+
+    <p class="section-description">
+        Nested Components, Input, Output and EventEmitter
+    </p>
+
+    <div class="communication-grid">
+
+        <div class="parent-card">
+
+            <h3>Parent Component</h3>
+
+            <p class="subtitle">
+                Send student information to the Child component
+            </p>
+
+            <div class="current-student">
+
+                <p>
+                    <strong>Student ID:</strong>
+                    {{ currentStudent.studentId }}
+                </p>
+
+                <p>
+                    <strong>Name:</strong>
+                    {{ currentStudent.studentName }}
+                </p>
+
+                <p>
+                    <strong>Department:</strong>
+                    {{ currentStudent.department }}
+                </p>
+
+                <p>
+                    <strong>Marks:</strong>
+                    {{ currentStudent.marks }}
+                </p>
+
+            </div>
+
+            <p class="student-count">
+
+                Student {{ currentIndex + 1 }}
+                of {{ students.length }}
+
+            </p>
+
+            <div class="navigation-buttons">
+
+                <button (click)="previousStudent()">
+                    Previous Student
+                </button>
+
+                <button (click)="nextStudent()">
+                    Next Student
+                </button>
+
+            </div>
+
+        </div>
+
+        <app-child
+            [student]="currentStudent"
+            (studentSelected)="handleStudentSelection($event)">
+        </app-child>
+
+    </div>
+
+    <div class="selection-card">
+
+        <h3>Student Received by Parent</h3>
+
+        @if (selectedStudent; as student) {
+
+            <div class="success-message">
+                {{ message }}
+            </div>
+
+            <div class="selected-details">
+
+                <p>
+                    <strong>Student ID:</strong>
+                    {{ student.studentId }}
+                </p>
+
+                <p>
+                    <strong>Name:</strong>
+                    {{ student.studentName }}
+                </p>
+
+                <p>
+                    <strong>Department:</strong>
+                    {{ student.department }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ student.email }}
+                </p>
+
+                <p>
+                    <strong>Marks:</strong>
+                    {{ student.marks }}
+                </p>
+
+            </div>
+
+            <button class="clear-button"
+                    (click)="clearSelection()">
+
+                Clear Selection
+
+            </button>
+
+        } @else {
+
+            <p class="empty-message">
+
+                No student selected.
+                Select a student from the Child component
+                or from the Student Cards below.
+
+            </p>
+
+        }
+
+    </div>
+
+    <h2 class="section-title cards-title">
+
+        Reusable Student Cards
+
+    </h2>
+
+    <p class="section-description">
+
+        Multiple instances of the same StudentCard component
+
+    </p>
+
+    <div class="student-grid">
+
+        @for (student of students; track student.studentId) {
+
+            <app-student-card
+                [student]="student"
+                [isSelected]="
+                    selectedStudent?.studentId === student.studentId
+                "
+                (studentSelected)="handleStudentSelection($event)">
+            </app-student-card>
+
+        }
+
+    </div>
+
+    <div class="concepts-card">
+
+        <h3>Component Communication Concepts</h3>
+
+        <div class="concepts-grid">
+
+            <div class="concept">
+
+                <h4>Parent Component</h4>
+
+                <p>
+                    Maintains student data and handles events
+                    received from child components.
+                </p>
+
+            </div>
+
+            <div class="concept">
+
+                <h4>&#64;Input()</h4>
+
+                <p>
+                    Passes student information from
+                    parent to child.
+                </p>
+
+            </div>
+
+            <div class="concept">
+
+                <h4>&#64;Output()</h4>
+
+                <p>
+                    Exposes events that allow child
+                    components to communicate with parents.
+                </p>
+
+            </div>
+
+            <div class="concept">
+
+                <h4>EventEmitter</h4>
+
+                <p>
+                    Emits selected student information
+                    to the parent component.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

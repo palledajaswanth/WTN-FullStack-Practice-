@@ -1,0 +1,107 @@
+.student-card {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-top: 4px solid #2563eb;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: 0.2s;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.student-card:hover {
+    transform: translateY(-4px);
+}
+
+.student-card.selected {
+    border-color: #16a34a;
+    background: #f0fdf4;
+}
+
+.avatar {
+    width: 65px;
+    height: 65px;
+    background: #dbeafe;
+    color: #1e3a8a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+h3 {
+    color: #1e3a8a;
+    margin: 10px 0;
+}
+
+.department {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.student-details {
+    text-align: left;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #475569;
+    overflow-wrap: anywhere;
+}
+
+.student-details p {
+    margin: 12px 0;
+}
+
+.marks-track {
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.marks-progress {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.result {
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.pass {
+    color: #16a34a;
+}
+
+.fail {
+    color: #dc2626;
+}
+
+button {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    background: #16a34a;
+    cursor: default;
+}
