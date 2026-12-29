@@ -1,0 +1,183 @@
+.page {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+h1, h3 {
+    color: #1e3a8a;
+}
+
+.page-header p {
+    color: #64748b;
+}
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    border-top: 4px solid #2563eb;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.stat-card span {
+    color: #64748b;
+}
+
+.stat-card h2 {
+    color: #2563eb;
+    font-size: 30px;
+    margin-bottom: 0;
+}
+
+.pass, .stat-card .pass {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.fail, .stat-card .fail {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.records-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    width: 300px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+button, .primary-button, .view-button {
+    background: #2563eb;
+    color: white;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.view-button {
+    background: #0891b2;
+    padding: 8px 12px;
+}
+
+.delete-button {
+    background: #dc2626;
+    padding: 8px 12px;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #1e3a8a;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.loading, .empty {
+    padding: 40px;
+    text-align: center;
+    color: #64748b;
+}
+
+.spinner {
+    width: 38px;
+    height: 38px;
+    border: 4px solid #dbeafe;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    margin: auto;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.error-message, .success-message {
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.error-message {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.error-message h3 {
+    color: #991b1b;
+}
+
+.success-message {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.record-count {
+    color: #64748b;
+    font-size: 14px;
+}

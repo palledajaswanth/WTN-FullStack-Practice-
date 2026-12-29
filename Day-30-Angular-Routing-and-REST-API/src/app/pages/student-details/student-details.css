@@ -1,0 +1,115 @@
+.page {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+h1, h2 {
+    color: #1e3a8a;
+}
+
+.back-button {
+    display: inline-block;
+    background: #475569;
+    color: white;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+}
+
+.profile-card {
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    border-top: 5px solid #2563eb;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+}
+
+.avatar {
+    background: #2563eb;
+    color: white;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: bold;
+    margin: auto;
+}
+
+.subtitle {
+    color: #64748b;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin: 30px 0;
+    text-align: left;
+}
+
+.details div {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.details span {
+    display: block;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.details strong {
+    color: #1e293b;
+}
+
+.progress {
+    background: #e2e8f0;
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress div {
+    background: #16a34a;
+    height: 100%;
+}
+
+.progress .failed-progress {
+    background: #dc2626;
+}
+
+.result {
+    background: #dcfce7;
+    color: #166534;
+    padding: 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.result.fail, .error-card {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-card, .error-card {
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.status-card {
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+.source {
+    color: #64748b;
+    font-size: 13px;
+}

@@ -1,0 +1,244 @@
+<section class="student-section">
+
+    <h2 class="section-title">{{ pageTitle }}</h2>
+
+    <div class="binding-description">
+        Angular Components and Data Binding
+    </div>
+
+    <div class="profile-container">
+
+        <div class="student-card">
+
+            <div class="student-avatar">
+                {{ studentName.charAt(0).toUpperCase() }}
+            </div>
+
+            <h3>{{ studentName }}</h3>
+
+            <div class="student-details">
+
+                <p>
+                    <strong>Student ID:</strong>
+                    {{ studentId }}
+                </p>
+
+                <p>
+                    <strong>Department:</strong>
+                    {{ department }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ email }}
+                </p>
+
+                <p>
+                    <strong>Marks:</strong>
+                    {{ marks }}
+                </p>
+
+                <p>
+                    <strong>Grade:</strong>
+                    {{ getGrade() }}
+                </p>
+
+                <p>
+                    <strong>Result:</strong>
+
+                    <span class="result"
+                          [style.color]="getResult() === 'PASS' ? 'green' : 'red'">
+                        {{ getResult() }}
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Registration:</strong>
+
+                    <span
+                        [style.color]="isRegistered ? 'green' : 'red'">
+
+                        {{ isRegistered ? 'Active' : 'Inactive' }}
+
+                    </span>
+                </p>
+
+            </div>
+
+            <div class="profile-actions">
+
+                <button class="primary-button"
+                        (click)="enableEditing()"
+                        [disabled]="isEditing">
+
+                    Edit Profile
+
+                </button>
+
+                <button class="secondary-button"
+                        (click)="toggleRegistration()">
+
+                    {{ isRegistered ? 'Deactivate' : 'Activate' }}
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="edit-card">
+
+            <h3>Edit Student Information</h3>
+
+            <p class="form-description">
+                Changes made in the form are immediately
+                reflected in the Student Profile.
+            </p>
+
+            <div class="form-group">
+
+                <label for="studentId">Student ID</label>
+
+                <input id="studentId"
+                       type="number"
+                       [value]="studentId"
+                       readonly>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="studentName">Student Name</label>
+
+                <input id="studentName"
+                       type="text"
+                       [(ngModel)]="studentName"
+                       [disabled]="!isEditing">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="department">Department</label>
+
+                <select id="department"
+                        [(ngModel)]="department"
+                        [disabled]="!isEditing">
+
+                    <option value="CSE">CSE</option>
+                    <option value="ECE">ECE</option>
+                    <option value="IT">IT</option>
+                    <option value="EEE">EEE</option>
+                    <option value="MECH">MECH</option>
+                    <option value="CIVIL">CIVIL</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <input id="email"
+                       type="email"
+                       [(ngModel)]="email"
+                       [disabled]="!isEditing">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="marks">Marks</label>
+
+                <input id="marks"
+                       type="number"
+                       min="0"
+                       max="100"
+                       [(ngModel)]="marks"
+                       [disabled]="!isEditing">
+
+            </div>
+
+            <div class="marks-actions">
+
+                <button class="decrease-button"
+                        (click)="decreaseMarks()"
+                        [disabled]="!isEditing || marks === null || marks <= 0">
+
+                    -1 Mark
+
+                </button>
+
+                <button class="increase-button"
+                        (click)="increaseMarks()"
+                        [disabled]="!isEditing || marks === null || marks >= 100">
+
+                    +1 Mark
+
+                </button>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button class="save-button"
+                        (click)="saveProfile()"
+                        [disabled]="!isEditing">
+
+                    Save Profile
+
+                </button>
+
+                <button class="reset-button"
+                        (click)="resetProfile()">
+
+                    Reset
+
+                </button>
+
+            </div>
+
+            <p class="message"
+               [hidden]="message === ''"
+               role="status">
+
+                {{ message }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="concepts-card">
+
+        <h3>Angular Data Binding Concepts</h3>
+
+        <div class="concept-grid">
+
+            <div class="concept">
+                <h4>Interpolation</h4>
+                <p>Display student information dynamically.</p>
+            </div>
+
+            <div class="concept">
+                <h4>Property Binding</h4>
+                <p>Control input and button properties.</p>
+            </div>
+
+            <div class="concept">
+                <h4>Event Binding</h4>
+                <p>Handle button clicks and user actions.</p>
+            </div>
+
+            <div class="concept">
+                <h4>Two-Way Binding</h4>
+                <p>Synchronize form inputs and component data.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

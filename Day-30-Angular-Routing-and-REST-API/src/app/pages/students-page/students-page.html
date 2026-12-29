@@ -1,0 +1,202 @@
+<section class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h1>Student Records</h1>
+            <p>Live student records from Spring Boot and MySQL</p>
+        </div>
+
+        <a routerLink="/add-student" class="primary-button">
+            + Add Student
+        </a>
+
+    </div>
+
+    <div class="statistics">
+
+        <div class="stat-card">
+            <span>Total Students</span>
+            <h2>{{ students().length }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Passed Students</span>
+            <h2 class="pass">{{ passedStudents }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Failed Students</span>
+            <h2 class="fail">{{ failedStudents }}</h2>
+        </div>
+
+    </div>
+
+    @if (message()) {
+
+        <div class="success-message">
+            {{ message() }}
+        </div>
+
+    }
+
+    @if (error()) {
+
+        <div class="error-message">
+
+            <h3>Request Failed</h3>
+
+            <p>{{ error() }}</p>
+
+            <button (click)="loadStudents()">
+                Retry
+            </button>
+
+        </div>
+
+    }
+
+    <div class="records-card">
+
+        <div class="toolbar">
+
+            <input
+                type="search"
+                [(ngModel)]="searchText"
+                placeholder="Search students...">
+
+            <button
+                (click)="loadStudents()"
+                [disabled]="loading()">
+
+                Refresh Records
+
+            </button>
+
+        </div>
+
+        @if (loading()) {
+
+            <div class="loading">
+
+                <div class="spinner"></div>
+
+                <p>Loading student records from backend...</p>
+
+            </div>
+
+        } @else {
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Email</th>
+                            <th>Marks</th>
+                            <th>Result</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @for (student of filteredStudents;
+                              track student.studentId) {
+
+                            <tr>
+
+                                <td>{{ student.studentId }}</td>
+
+                                <td>{{ student.studentName }}</td>
+
+                                <td>{{ student.department }}</td>
+
+                                <td>{{ student.email }}</td>
+
+                                <td>{{ student.marks }}</td>
+
+                                <td>
+
+                                    <span
+                                        [class.pass]="student.marks >= 40"
+                                        [class.fail]="student.marks < 40">
+
+                                        {{ student.marks >= 40
+                                            ? 'PASS'
+                                            : 'FAIL' }}
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <div class="actions">
+
+                                        <a
+                                            [routerLink]="[
+                                                '/students',
+                                                student.studentId
+                                            ]"
+                                            class="view-button">
+
+                                            View
+
+                                        </a>
+
+                                        <button
+                                            class="delete-button"
+                                            [disabled]="deleting() !== null"
+                                            (click)="deleteStudent(student)">
+
+                                            {{ deleting() === student.studentId
+                                                ? 'Deleting...'
+                                                : 'Delete' }}
+
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        } @empty {
+
+                            <tr>
+                                <td colspan="7" class="empty">
+
+                                    {{ error()
+                                        ? 'Unable to load records.'
+                                        : 'No student records found.' }}
+
+                                </td>
+                            </tr>
+
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="record-count">
+
+                Showing {{ filteredStudents.length }}
+                of {{ students().length }} records
+
+            </p>
+
+        }
+
+    </div>
+
+</section>

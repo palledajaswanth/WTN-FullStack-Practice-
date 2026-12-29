@@ -1,0 +1,42 @@
+<div class="child-card">
+
+    <h3>Child Component</h3>
+
+    <p class="subtitle">
+        Student information received from Parent
+    </p>
+
+    <div class="details">
+
+        <p>
+            <strong>Student ID:</strong>
+            {{ student.studentId }}
+        </p>
+
+        <p>
+            <strong>Name:</strong>
+            {{ student.studentName }}
+        </p>
+
+        <p>
+            <strong>Department:</strong>
+            {{ student.department }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ student.email }}
+        </p>
+
+        <p>
+            <strong>Marks:</strong>
+            {{ student.marks }}
+        </p>
+
+    </div>
+
+    <button (click)="selectStudent()">
+        Send Student to Parent
+    </button>
+
+</div>

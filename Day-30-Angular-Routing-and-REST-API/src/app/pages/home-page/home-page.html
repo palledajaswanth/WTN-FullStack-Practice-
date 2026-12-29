@@ -1,0 +1,79 @@
+<section class="page">
+
+    <div class="hero">
+
+        <span>Wipro TalentNext - Full Stack Development</span>
+
+        <h1>Student Management System</h1>
+
+        <p>
+            Angular, Spring Boot REST APIs and MySQL
+            integrated into a full-stack application.
+        </p>
+
+        <div class="buttons">
+
+            <a routerLink="/students">
+                View Student Records
+            </a>
+
+            <a routerLink="/add-student">
+                Register Student
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <h3>Angular Routing</h3>
+            <p>Navigate between application pages.</p>
+        </div>
+
+        <div class="feature">
+            <h3>REST API Integration</h3>
+            <p>Communicate with Spring Boot using HttpClient.</p>
+        </div>
+
+        <div class="feature">
+            <h3>MySQL Database</h3>
+            <p>Store and retrieve persistent student records.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Student Management</h3>
+            <p>Perform student registration and CRUD operations.</p>
+        </div>
+
+    </div>
+
+    <button class="practice-button"
+            (click)="toggleExercises()">
+
+        {{ showExercises
+            ? 'Hide Previous Angular Exercises'
+            : 'View Previous Angular Exercises' }}
+
+    </button>
+
+    @if (showExercises) {
+
+        <app-home></app-home>
+
+        <app-student></app-student>
+
+        <app-student-list></app-student-list>
+
+        <app-directives-demo></app-directives-demo>
+
+        <app-parent></app-parent>
+
+        <app-lifecycle-demo></app-lifecycle-demo>
+
+        <app-student-management></app-student-management>
+
+    }
+
+</section>
