@@ -1,0 +1,299 @@
+<section class="lifecycle-section">
+
+    <h2 class="section-title">
+
+        Angular Lifecycle Methods
+
+    </h2>
+
+    <p class="section-description">
+
+        Component Initialization, Change Detection
+        and Resource Cleanup
+
+    </p>
+
+    <div class="statistics">
+
+        <div class="stat-card">
+
+            <span>Loaded Students</span>
+
+            <h2>{{ students.length }}</h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Lifecycle Hooks</span>
+
+            <h2>{{ hooks.length }}</h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Child Component</span>
+
+            <h2 [class.active]="showChild"
+                [class.inactive]="!showChild">
+
+                {{ showChild ? 'Active' : 'Destroyed' }}
+
+            </h2>
+
+        </div>
+
+    </div>
+
+    @if (students.length > 0) {
+
+        <div class="lifecycle-grid">
+
+            <div class="control-card">
+
+                <h3>Lifecycle Controls</h3>
+
+                <p class="subtitle">
+
+                    Change input properties and observe
+                    lifecycle method execution.
+
+                </p>
+
+                <div class="message">
+
+                    {{ message }}
+
+                </div>
+
+                <div class="current-student">
+
+                    <h4>Current Student</h4>
+
+                    <p>
+                        <strong>ID:</strong>
+                        {{ currentStudent.studentId }}
+                    </p>
+
+                    <p>
+                        <strong>Name:</strong>
+                        {{ currentStudent.studentName }}
+                    </p>
+
+                    <p>
+                        <strong>Department:</strong>
+                        {{ currentStudent.department }}
+                    </p>
+
+                    <p>
+                        <strong>Marks:</strong>
+                        {{ currentStudent.marks }}
+                    </p>
+
+                </div>
+
+                <p class="student-count">
+
+                    Student {{ currentIndex + 1 }}
+                    of {{ students.length }}
+
+                </p>
+
+                <div class="navigation-buttons">
+
+                    <button (click)="previousStudent()">
+
+                        Previous Student
+
+                    </button>
+
+                    <button (click)="nextStudent()">
+
+                        Next Student
+
+                    </button>
+
+                </div>
+
+                <button class="marks-button"
+                        (click)="increaseMarks()"
+                        [disabled]="currentStudent.marks >= 100">
+
+                    Increase Marks (+1)
+
+                </button>
+
+                <button class="toggle-button"
+                        [class.destroy-button]="showChild"
+                        [class.create-button]="!showChild"
+                        (click)="toggleChild()">
+
+                    {{ showChild
+                        ? 'Destroy Child Component'
+                        : 'Create Child Component' }}
+
+                </button>
+
+                <button class="reload-button"
+                        (click)="loadStudents()">
+
+                    Reload Student Records
+
+                </button>
+
+                <div class="instructions">
+
+                    <h4>Testing Instructions</h4>
+
+                    <p>1. Open the browser console using F12.</p>
+
+                    <p>2. Change the current student.</p>
+
+                    <p>3. Observe ngOnChanges() execution.</p>
+
+                    <p>4. Destroy the child component.</p>
+
+                    <p>5. Observe ngOnDestroy() and timer cleanup.</p>
+
+                    <p>6. Recreate the child component.</p>
+
+                </div>
+
+            </div>
+
+            @if (showChild) {
+
+                <app-lifecycle-child
+                    [student]="currentStudent">
+
+                    <p>
+                        This content is supplied by the
+                        Parent component using content projection.
+                    </p>
+
+                </app-lifecycle-child>
+
+            } @else {
+
+                <div class="destroyed-card">
+
+                    <div class="destroyed-icon">
+
+                        X
+
+                    </div>
+
+                    <h3>Child Component Destroyed</h3>
+
+                    <p>
+                        ngOnDestroy() has been invoked.
+                    </p>
+
+                    <p>
+                        The interval timer has been cleared
+                        and component resources released.
+                    </p>
+
+                    <button (click)="toggleChild()">
+
+                        Recreate Child Component
+
+                    </button>
+
+                </div>
+
+            }
+
+        </div>
+
+    }
+
+    <div class="records-card">
+
+        <h3>Student Records Loaded Using ngOnInit()</h3>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Email</th>
+                        <th>Marks</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @for (student of students;
+                          track student.studentId) {
+
+                        <tr [class.selected-row]="
+                            student.studentId === currentStudent.studentId
+                        ">
+
+                            <td>{{ student.studentId }}</td>
+
+                            <td>{{ student.studentName }}</td>
+
+                            <td>{{ student.department }}</td>
+
+                            <td>{{ student.email }}</td>
+
+                            <td>{{ student.marks }}</td>
+
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="hooks-section">
+
+        <h3>Angular Lifecycle Hooks Reference</h3>
+
+        <div class="hooks-grid">
+
+            @for (hook of hooks; track hook.name; let i = $index) {
+
+                <div class="hook-card">
+
+                    <span class="hook-number">
+
+                        {{ i + 1 }}
+
+                    </span>
+
+                    <h4>{{ hook.name }}</h4>
+
+                    <p>{{ hook.description }}</p>
+
+                    <span class="execution-badge">
+
+                        {{ hook.execution }}
+
+                    </span>
+
+                </div>
+
+            }
+
+        </div>
+
+    </div>
+
+</section>

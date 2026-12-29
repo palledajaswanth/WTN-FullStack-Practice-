@@ -1,0 +1,311 @@
+<section class="page">
+
+    <div class="heading">
+
+        <div>
+
+            <h1>Template-Driven Form</h1>
+
+            <p>Student Registration using FormsModule</p>
+
+        </div>
+
+        <a routerLink="/reactive-student" class="switch-link">
+
+            Reactive Form
+
+        </a>
+
+    </div>
+
+    <div class="form-card">
+
+        <h2>Register Student</h2>
+
+        @if (error()) {
+
+            <div class="error-message">
+                {{ error() }}
+            </div>
+
+        }
+
+        @if (success()) {
+
+            <div class="success-message">
+                {{ success() }}
+            </div>
+
+        }
+
+        <form
+            #studentForm="ngForm"
+            (ngSubmit)="saveStudent(studentForm)"
+            novalidate>
+
+            <fieldset [disabled]="saving()">
+
+                <div class="form-group">
+
+                    <label for="studentId">
+                        Student ID *
+                    </label>
+
+                    <input
+                        id="studentId"
+                        type="number"
+                        name="studentId"
+                        [(ngModel)]="student.studentId"
+                        #studentId="ngModel"
+                        required
+                        min="1"
+                        max="2147483647"
+                        pattern="[1-9][0-9]*"
+                        placeholder="Enter Student ID">
+
+                    @if (studentId.invalid &&
+                         (studentId.touched ||
+                          studentForm.submitted)) {
+
+                        <div class="validation-error">
+
+                            @if (studentId.errors?.['required']) {
+
+                                Student ID is required.
+
+                            } @else {
+
+                                Enter a valid positive integer ID.
+
+                            }
+
+                        </div>
+
+                    }
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="studentName">
+                        Student Name *
+                    </label>
+
+                    <input
+                        id="studentName"
+                        type="text"
+                        name="studentName"
+                        [(ngModel)]="student.studentName"
+                        #studentName="ngModel"
+                        required
+                        minlength="3"
+                        pattern="[A-Za-z]+( [A-Za-z]+)*"
+                        placeholder="Enter Student Name">
+
+                    @if (studentName.invalid &&
+                         (studentName.touched ||
+                          studentForm.submitted)) {
+
+                        <div class="validation-error">
+
+                            @if (studentName.errors?.['required']) {
+
+                                Student name is required.
+
+                            } @else if
+                                (studentName.errors?.['minlength']) {
+
+                                Name must contain at least 3 characters.
+
+                            } @else if
+                                (studentName.errors?.['pattern']) {
+
+                                Use letters and single spaces only.
+
+                            }
+
+                        </div>
+
+                    }
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="department">
+                        Department *
+                    </label>
+
+                    <select
+                        id="department"
+                        name="department"
+                        [(ngModel)]="student.department"
+                        #department="ngModel"
+                        required>
+
+                        <option value="">
+                            Select Department
+                        </option>
+
+                        @for (dept of departments; track dept) {
+
+                            <option [value]="dept">
+                                {{ dept }}
+                            </option>
+
+                        }
+
+                    </select>
+
+                    @if (department.invalid &&
+                         (department.touched ||
+                          studentForm.submitted)) {
+
+                        <div class="validation-error">
+
+                            Department is required.
+
+                        </div>
+
+                    }
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email *
+                    </label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        name="email"
+                        [(ngModel)]="student.email"
+                        #email="ngModel"
+                        required
+                        email
+                        placeholder="Enter Email Address">
+
+                    @if (email.invalid &&
+                         (email.touched ||
+                          studentForm.submitted)) {
+
+                        <div class="validation-error">
+
+                            @if (email.errors?.['required']) {
+
+                                Email is required.
+
+                            } @else {
+
+                                Enter a valid email address.
+
+                            }
+
+                        </div>
+
+                    }
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="marks">
+                        Marks *
+                    </label>
+
+                    <input
+                        id="marks"
+                        type="number"
+                        name="marks"
+                        [(ngModel)]="student.marks"
+                        #marks="ngModel"
+                        required
+                        min="0"
+                        max="100"
+                        placeholder="Enter Marks">
+
+                    @if (marks.invalid &&
+                         (marks.touched ||
+                          studentForm.submitted)) {
+
+                        <div class="validation-error">
+
+                            @if (marks.errors?.['required']) {
+
+                                Marks are required.
+
+                            } @else if (marks.errors?.['min']) {
+
+                                Marks cannot be less than 0.
+
+                            } @else if (marks.errors?.['max']) {
+
+                                Marks cannot exceed 100.
+
+                            }
+
+                        </div>
+
+                    }
+
+                </div>
+
+                <div class="form-status">
+
+                    <span
+                        [class.valid]="studentForm.valid"
+                        [class.invalid]="studentForm.invalid">
+
+                        Form Status:
+                        {{ studentForm.valid
+                            ? 'VALID'
+                            : 'INVALID' }}
+
+                    </span>
+
+                    <span>
+
+                        {{ studentForm.dirty
+                            ? 'Modified'
+                            : 'Pristine' }}
+
+                    </span>
+
+                </div>
+
+                <div class="buttons">
+
+                    <button type="submit">
+
+                        {{ saving()
+                            ? 'Submitting...'
+                            : 'Register Student' }}
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="reset-button"
+                        (click)="resetForm(studentForm)">
+
+                        Reset Form
+
+                    </button>
+
+                    <a routerLink="/students">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </fieldset>
+
+        </form>
+
+    </div>
+
+</section>

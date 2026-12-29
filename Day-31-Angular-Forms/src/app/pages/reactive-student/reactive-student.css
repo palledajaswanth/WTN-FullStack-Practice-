@@ -1,0 +1,177 @@
+.page {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+h1, h2 {
+    color: #1e3a8a;
+}
+
+.heading p {
+    color: #64748b;
+}
+
+.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    border-top: 5px solid #2563eb;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #bfdbfe;
+    border-color: #2563eb;
+}
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+    border-color: #dc2626;
+    background: #fff7f7;
+}
+
+input.ng-valid.ng-touched,
+select.ng-valid.ng-touched {
+    border-color: #16a34a;
+}
+
+.validation-error {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.form-status {
+    background: #f1f5f9;
+    border-radius: 7px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.valid {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.invalid {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+button, .buttons a, .switch-link {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 13px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover, .switch-link:hover {
+    opacity: 0.9;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.reset-button {
+    background: #64748b;
+}
+
+.buttons a {
+    background: #475569;
+}
+
+.switch-link {
+    background: #7c3aed;
+}
+
+.error-message, .success-message {
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.error-message {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.success-message {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.loading {
+    background: #eff6ff;
+    color: #1e40af;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.form-card {
+    border-top-color: #7c3aed;
+}
+
+.switch-link {
+    background: #2563eb;
+}
+
+input[readonly] {
+    background: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+}

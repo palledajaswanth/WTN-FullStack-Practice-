@@ -1,0 +1,56 @@
+<app-header></app-header>
+
+<nav class="navigation">
+
+    <div class="nav-brand">
+
+        Student Portal
+
+    </div>
+
+    <div class="nav-links">
+
+        <a
+            routerLink="/home"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">
+
+            Home
+
+        </a>
+
+        <a
+            routerLink="/students"
+            routerLinkActive="active">
+
+            Students
+
+        </a>
+
+        <a
+            routerLink="/add-student"
+            routerLinkActive="active">
+
+            Template-Driven Form
+
+        </a>
+
+        <a
+            routerLink="/reactive-student"
+            routerLinkActive="active">
+
+            Reactive Form
+
+        </a>
+
+    </div>
+
+</nav>
+
+<main class="main-content">
+
+    <router-outlet></router-outlet>
+
+</main>
+
+<app-footer></app-footer>

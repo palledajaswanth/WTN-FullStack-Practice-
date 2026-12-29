@@ -1,0 +1,110 @@
+<section class="page">
+
+    <a routerLink="/students" class="back-button">
+        Back to Student Records
+    </a>
+
+    <h1>Student Details</h1>
+
+    @if (loading()) {
+
+        <div class="status-card">
+
+            Loading student information...
+
+        </div>
+
+    } @else if (error()) {
+
+        <div class="error-card">
+
+            <h3>Unable to Retrieve Student</h3>
+
+            <p>{{ error() }}</p>
+
+            <a routerLink="/students">
+                Return to Student Records
+            </a>
+
+        </div>
+
+    } @else if (student(); as data) {
+
+        <div class="profile-card">
+
+            <div class="avatar">
+
+                {{ data.studentName.charAt(0) }}
+
+            </div>
+
+            <h2>{{ data.studentName }}</h2>
+
+            <p class="subtitle">
+
+                {{ data.department }} Department
+
+            </p>
+
+            <div class="details">
+
+                <div>
+                    <span>Student ID</span>
+                    <strong>{{ data.studentId }}</strong>
+                </div>
+
+                <div>
+                    <span>Student Name</span>
+                    <strong>{{ data.studentName }}</strong>
+                </div>
+
+                <div>
+                    <span>Department</span>
+                    <strong>{{ data.department }}</strong>
+                </div>
+
+                <div>
+                    <span>Email</span>
+                    <strong>{{ data.email }}</strong>
+                </div>
+
+                <div>
+                    <span>Marks</span>
+                    <strong>{{ data.marks }}/100</strong>
+                </div>
+
+                <div>
+                    <span>Grade</span>
+                    <strong>{{ getGrade(data.marks) }}</strong>
+                </div>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    [style.width.%]="data.marks"
+                    [class.failed-progress]="data.marks < 40">
+
+                </div>
+
+            </div>
+
+            <div class="result"
+                 [class.fail]="data.marks < 40">
+
+                {{ data.marks >= 40 ? 'PASS' : 'FAIL' }}
+
+            </div>
+
+            <p class="source">
+
+                Data retrieved from Spring Boot REST API.
+
+            </p>
+
+        </div>
+
+    }
+
+</section>

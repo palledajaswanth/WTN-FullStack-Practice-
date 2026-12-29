@@ -1,0 +1,270 @@
+<section class="student-list-section">
+
+    <h2 class="section-title">Student Records</h2>
+
+    <p class="description">
+        Angular Directives, Control Flow and Pipes
+    </p>
+
+    <div class="statistics">
+
+        <div class="stat-card">
+            <h3>Total Students</h3>
+            <p>{{ totalStudents }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Passed Students</h3>
+            <p class="green">{{ passedStudents }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Failed Students</h3>
+            <p class="red">{{ failedStudents }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Average Marks</h3>
+            <p>{{ averageMarks | number:'1.2-2' }}</p>
+        </div>
+
+    </div>
+
+    <div class="records-card">
+
+        <div class="toolbar">
+
+            <div class="filter-group">
+
+                <label for="departmentFilter">
+                    Filter by Department
+                </label>
+
+                <select id="departmentFilter"
+                        [(ngModel)]="selectedDepartment">
+
+                    @for (department of departments; track department) {
+
+                        <option [value]="department">
+                            {{ department }}
+                        </option>
+
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="filter-group">
+
+                <label for="studentSearch">Search Student</label>
+
+                <input id="studentSearch"
+                       type="text"
+                       placeholder="Search by ID, name or email"
+                       [(ngModel)]="searchText">
+
+            </div>
+
+            <button class="reset-button"
+                    (click)="resetFilters()">
+
+                Reset Filters
+
+            </button>
+
+            <button class="toggle-button"
+                    (click)="toggleStudents()">
+
+                {{ showStudents ? 'Hide Students' : 'Show Students' }}
+
+            </button>
+
+        </div>
+
+        @switch (selectedDepartment) {
+
+            @case ('CSE') {
+                <div class="department-info">
+                    Computer Science and Engineering
+                </div>
+            }
+
+            @case ('ECE') {
+                <div class="department-info">
+                    Electronics and Communication Engineering
+                </div>
+            }
+
+            @case ('IT') {
+                <div class="department-info">
+                    Information Technology
+                </div>
+            }
+
+            @case ('EEE') {
+                <div class="department-info">
+                    Electrical and Electronics Engineering
+                </div>
+            }
+
+            @case ('MECH') {
+                <div class="department-info">
+                    Mechanical Engineering
+                </div>
+            }
+
+            @case ('CIVIL') {
+                <div class="department-info">
+                    Civil Engineering
+                </div>
+            }
+
+            @default {
+                <div class="department-info">
+                    All Departments
+                </div>
+            }
+
+        }
+
+        @if (showStudents) {
+
+            <p class="record-count">
+                Showing {{ filteredStudents.length }}
+                of {{ totalStudents }} students
+            </p>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Email</th>
+                            <th>Marks</th>
+                            <th>Grade</th>
+                            <th>Result</th>
+                            <th>Fees</th>
+                            <th>Joining Date</th>
+                            <th>Registration</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @for (student of filteredStudents;
+                              track student.studentId) {
+
+                            <tr>
+
+                                <td>{{ student.studentId }}</td>
+
+                                <td>
+                                    {{ student.studentName | uppercase }}
+                                </td>
+
+                                <td>{{ student.department }}</td>
+
+                                <td>
+                                    {{ student.email | lowercase }}
+                                </td>
+
+                                <td>
+
+                                    <div class="marks-track">
+
+                                        <div class="marks-bar"
+                                             [ngStyle]="{
+                                               'width': student.marks + '%',
+                                               'background-color':
+                                                 student.marks >= 40
+                                                 ? '#16a34a'
+                                                 : '#dc2626'
+                                             }">
+                                        </div>
+
+                                    </div>
+
+                                    {{ student.marks | number:'1.2-2' }}
+
+                                </td>
+
+                                <td>
+                                    {{ getGrade(student.marks) }}
+                                </td>
+
+                                <td>
+
+                                    <span class="status"
+                                          [ngClass]="{
+                                            'pass': student.marks >= 40,
+                                            'fail': student.marks < 40
+                                          }">
+
+                                        {{ student.marks >= 40
+                                            ? 'PASS' : 'FAIL' }}
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+                                    {{ student.fees |
+                                       currency:'INR':'symbol':'1.2-2' }}
+                                </td>
+
+                                <td>
+                                    {{ student.joiningDate |
+                                       date:'dd MMM yyyy' }}
+                                </td>
+
+                                <td>
+
+                                    <button class="registration-button"
+                                            [ngClass]="{
+                                              'active': student.isRegistered,
+                                              'inactive': !student.isRegistered
+                                            }"
+                                            (click)="toggleRegistration(student)">
+
+                                        {{ student.isRegistered
+                                            ? 'Active' : 'Inactive' }}
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                        } @empty {
+
+                            <tr>
+                                <td colspan="10" class="empty-message">
+                                    No students found
+                                </td>
+                            </tr>
+
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        } @else {
+
+            <div class="empty-message">
+                Student records are currently hidden.
+                Click Show Students to display them.
+            </div>
+
+        }
+
+    </div>
+
+</section>
