@@ -1,0 +1,170 @@
+<section class="directives-section">
+
+    <h2>Traditional and Modern Angular Directives</h2>
+
+    <p class="description">
+        Comparison of traditional structural directives
+        and modern Angular control flow.
+    </p>
+
+    <div class="demo-card">
+
+        <h3>1. Conditional Rendering</h3>
+
+        <button (click)="toggleDetails()">
+
+            {{ showDetails ? 'Hide Details' : 'Show Details' }}
+
+        </button>
+
+        <div class="comparison">
+
+            <div class="example">
+
+                <h4>Traditional: *ngIf</h4>
+
+                <p *ngIf="showDetails; else hiddenDetails">
+                    Student Name: {{ studentName }}
+                </p>
+
+                <ng-template #hiddenDetails>
+                    <p>Student details are hidden.</p>
+                </ng-template>
+
+            </div>
+
+            <div class="example">
+
+                <h4>Modern: &#64;if</h4>
+
+                @if (showDetails) {
+
+                    <p>Student Name: {{ studentName }}</p>
+
+                } @else {
+
+                    <p>Student details are hidden.</p>
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="demo-card">
+
+        <h3>2. List Rendering</h3>
+
+        <div class="comparison">
+
+            <div class="example">
+
+                <h4>Traditional: *ngFor</h4>
+
+                <ol>
+
+                    <li *ngFor="let subject of subjects">
+                        {{ subject }}
+                    </li>
+
+                </ol>
+
+            </div>
+
+            <div class="example">
+
+                <h4>Modern: &#64;for</h4>
+
+                <ol>
+
+                    @for (subject of subjects; track subject) {
+
+                        <li>{{ subject }}</li>
+
+                    }
+
+                </ol>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="demo-card">
+
+        <h3>3. Multiple Conditional Cases</h3>
+
+        <label for="demoDepartment">Select Department</label>
+
+        <select id="demoDepartment"
+                [(ngModel)]="selectedDepartment">
+
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="IT">IT</option>
+            <option value="OTHER">Other</option>
+
+        </select>
+
+        <div class="comparison">
+
+            <div class="example">
+
+                <h4>Traditional: ngSwitch</h4>
+
+                <div [ngSwitch]="selectedDepartment">
+
+                    <p *ngSwitchCase="'CSE'">
+                        Computer Science and Engineering
+                    </p>
+
+                    <p *ngSwitchCase="'ECE'">
+                        Electronics and Communication Engineering
+                    </p>
+
+                    <p *ngSwitchCase="'IT'">
+                        Information Technology
+                    </p>
+
+                    <p *ngSwitchDefault>
+                        Other Department
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="example">
+
+                <h4>Modern: &#64;switch</h4>
+
+                @switch (selectedDepartment) {
+
+                    @case ('CSE') {
+                        <p>Computer Science and Engineering</p>
+                    }
+
+                    @case ('ECE') {
+                        <p>Electronics and Communication Engineering</p>
+                    }
+
+                    @case ('IT') {
+                        <p>Information Technology</p>
+                    }
+
+                    @default {
+                        <p>Other Department</p>
+                    }
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

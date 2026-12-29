@@ -1,0 +1,256 @@
+<section class="page">
+
+    <div class="heading">
+
+        <h1>
+
+            {{ isEditing()
+                ? 'Edit Student'
+                : 'Register Student' }}
+
+        </h1>
+
+        <p>
+            Student Management using Angular Material
+        </p>
+
+    </div>
+
+    <div class="form-card">
+
+        @if (loading()) {
+
+            <p class="loading">
+
+                Loading student information...
+
+            </p>
+
+        }
+
+        @if (error()) {
+
+            <div class="error-message">
+
+                {{ error() }}
+
+            </div>
+
+        }
+
+        @if (loadFailed()) {
+
+            <a mat-stroked-button
+                routerLink="/dashboard">
+
+                Back to Dashboard
+
+            </a>
+
+        } @else if (!loading()) {
+
+            <form
+                [formGroup]="studentForm"
+                (ngSubmit)="saveStudent()"
+                novalidate>
+
+                <fieldset [disabled]="saving()">
+
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Student ID</mat-label>
+
+                        <input matInput
+                            type="number"
+                            formControlName="studentId"
+                            [readOnly]="isEditing()">
+
+                        <mat-hint>
+
+                            Enter a unique positive integer
+
+                        </mat-hint>
+
+                        <mat-error>
+
+                            @if (f.studentId.hasError('required')) {
+
+                                Student ID is required.
+
+                            } @else {
+
+                                Enter a valid positive integer ID.
+
+                            }
+
+                        </mat-error>
+
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Student Name</mat-label>
+
+                        <input matInput
+                            formControlName="studentName"
+                            placeholder="Enter Student Name">
+
+                        <mat-error>
+
+                            @if (f.studentName.hasError('required')) {
+
+                                Student name is required.
+
+                            } @else if
+                                (f.studentName.hasError('minlength')) {
+
+                                Minimum 3 characters required.
+
+                            } @else {
+
+                                Use letters and single spaces only.
+
+                            }
+
+                        </mat-error>
+
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Department</mat-label>
+
+                        <mat-select formControlName="department">
+
+                            @for (dept of departments; track dept) {
+
+                                <mat-option [value]="dept">
+
+                                    {{ dept }}
+
+                                </mat-option>
+
+                            }
+
+                        </mat-select>
+
+                        <mat-error>
+
+                            Select a valid department.
+
+                        </mat-error>
+
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Email Address</mat-label>
+
+                        <input matInput
+                            type="email"
+                            formControlName="email">
+
+                        <mat-error>
+
+                            @if (f.email.hasError('required')) {
+
+                                Email is required.
+
+                            } @else {
+
+                                Enter a valid email address.
+
+                            }
+
+                        </mat-error>
+
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Marks</mat-label>
+
+                        <input matInput
+                            type="number"
+                            formControlName="marks">
+
+                        <mat-hint>
+
+                            Marks must be between 0 and 100
+
+                        </mat-hint>
+
+                        <mat-error>
+
+                            @if (f.marks.hasError('required')) {
+
+                                Marks are required.
+
+                            } @else if (f.marks.hasError('min')) {
+
+                                Marks cannot be below 0.
+
+                            } @else {
+
+                                Marks cannot exceed 100.
+
+                            }
+
+                        </mat-error>
+
+                    </mat-form-field>
+
+                    <div class="form-status">
+
+                        Form Status:
+
+                        <strong
+                            [class.valid]="studentForm.valid"
+                            [class.invalid]="studentForm.invalid">
+
+                            {{ studentForm.status }}
+
+                        </strong>
+
+                    </div>
+
+                    <div class="actions">
+
+                        <button mat-flat-button
+                            type="submit"
+                            [disabled]="saving()">
+
+                            {{ saving()
+                                ? 'Saving...'
+                                : isEditing()
+                                    ? 'Update Student'
+                                    : 'Register Student' }}
+
+                        </button>
+
+                        <button mat-stroked-button
+                            type="button"
+                            (click)="resetForm()">
+
+                            Reset
+
+                        </button>
+
+                        <a mat-button
+                            routerLink="/dashboard">
+
+                            Cancel
+
+                        </a>
+
+                    </div>
+
+                </fieldset>
+
+            </form>
+
+        }
+
+    </div>
+
+</section>

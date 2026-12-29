@@ -1,0 +1,339 @@
+<section class="page">
+
+    <div class="heading">
+
+        <div>
+
+            <h1>
+
+                {{ isEditing()
+                    ? 'Edit Student'
+                    : 'Reactive Form' }}
+
+            </h1>
+
+            <p>
+                Student Management using ReactiveFormsModule
+            </p>
+
+        </div>
+
+        <a routerLink="/add-student" class="switch-link">
+
+            Template-Driven Form
+
+        </a>
+
+    </div>
+
+    @if (loading()) {
+
+        <div class="loading">
+
+            Loading student information...
+
+        </div>
+
+    } @else {
+
+        <div class="form-card">
+
+            <h2>
+
+                {{ isEditing()
+                    ? 'Update Student Information'
+                    : 'Register Student' }}
+
+            </h2>
+
+            @if (error()) {
+
+                <div class="error-message">
+
+                    {{ error() }}
+
+                </div>
+
+            }
+
+            @if (success()) {
+
+                <div class="success-message">
+
+                    {{ success() }}
+
+                </div>
+
+            }
+
+            @if (loadFailed()) {
+
+                <div class="buttons">
+
+                    <a routerLink="/students">
+
+                        Back to Student Records
+
+                    </a>
+
+                </div>
+
+            } @else {
+
+                <form
+                    [formGroup]="studentForm"
+                    (ngSubmit)="saveStudent()"
+                    novalidate>
+
+                    <fieldset [disabled]="saving()">
+
+                        <div class="form-group">
+
+                            <label for="studentId">
+
+                                Student ID *
+
+                            </label>
+
+                            <input
+                                id="studentId"
+                                type="number"
+                                formControlName="studentId"
+                                [readOnly]="isEditing()"
+                                placeholder="Enter Student ID">
+
+                            @if (showError('studentId')) {
+
+                                <div class="validation-error">
+
+                                    @if (f.studentId.errors?.['required']) {
+
+                                        Student ID is required.
+
+                                    } @else {
+
+                                        Enter a valid positive integer ID.
+
+                                    }
+
+                                </div>
+
+                            }
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="studentName">
+
+                                Student Name *
+
+                            </label>
+
+                            <input
+                                id="studentName"
+                                type="text"
+                                formControlName="studentName"
+                                placeholder="Enter Student Name">
+
+                            @if (showError('studentName')) {
+
+                                <div class="validation-error">
+
+                                    @if (f.studentName.errors?.['required']) {
+
+                                        Student name is required.
+
+                                    } @else if
+                                        (f.studentName.errors?.['minlength']) {
+
+                                        Name must contain at least 3 characters.
+
+                                    } @else if
+                                        (f.studentName.errors?.['pattern']) {
+
+                                        Use letters and single spaces only.
+
+                                    }
+
+                                </div>
+
+                            }
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="department">
+
+                                Department *
+
+                            </label>
+
+                            <select
+                                id="department"
+                                formControlName="department">
+
+                                <option value="">
+
+                                    Select Department
+
+                                </option>
+
+                                @for (dept of departments; track dept) {
+
+                                    <option [value]="dept">
+
+                                        {{ dept }}
+
+                                    </option>
+
+                                }
+
+                            </select>
+
+                            @if (showError('department')) {
+
+                                <div class="validation-error">
+
+                                    Select a valid department.
+
+                                </div>
+
+                            }
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="email">
+
+                                Email *
+
+                            </label>
+
+                            <input
+                                id="email"
+                                type="email"
+                                formControlName="email"
+                                placeholder="Enter Email Address">
+
+                            @if (showError('email')) {
+
+                                <div class="validation-error">
+
+                                    @if (f.email.errors?.['required']) {
+
+                                        Email is required.
+
+                                    } @else {
+
+                                        Enter a valid email address.
+
+                                    }
+
+                                </div>
+
+                            }
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="marks">
+
+                                Marks *
+
+                            </label>
+
+                            <input
+                                id="marks"
+                                type="number"
+                                formControlName="marks"
+                                placeholder="Enter Marks">
+
+                            @if (showError('marks')) {
+
+                                <div class="validation-error">
+
+                                    @if (f.marks.errors?.['required']) {
+
+                                        Marks are required.
+
+                                    } @else if (f.marks.errors?.['min']) {
+
+                                        Marks cannot be less than 0.
+
+                                    } @else if (f.marks.errors?.['max']) {
+
+                                        Marks cannot exceed 100.
+
+                                    }
+
+                                </div>
+
+                            }
+
+                        </div>
+
+                        <div class="form-status">
+
+                            <span
+                                [class.valid]="studentForm.valid"
+                                [class.invalid]="studentForm.invalid">
+
+                                Form Status:
+                                {{ studentForm.status }}
+
+                            </span>
+
+                            <span>
+
+                                {{ studentForm.dirty
+                                    ? 'Modified'
+                                    : 'Pristine' }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="buttons">
+
+                            <button type="submit">
+
+                                {{ saving()
+                                    ? 'Saving...'
+                                    : isEditing()
+                                        ? 'Update Student'
+                                        : 'Register Student' }}
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="reset-button"
+                                (click)="resetForm()">
+
+                                Reset Form
+
+                            </button>
+
+                            <a routerLink="/students">
+
+                                Cancel
+
+                            </a>
+
+                        </div>
+
+                    </fieldset>
+
+                </form>
+
+            }
+
+        </div>
+
+    }
+
+</section>

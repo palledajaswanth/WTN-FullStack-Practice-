@@ -1,0 +1,120 @@
+<mat-toolbar class="toolbar">
+
+    <button mat-button
+        class="menu-button"
+        aria-label="Toggle navigation"
+        (click)="sidenav.toggle()">
+
+        ☰
+
+    </button>
+
+    <div class="brand">
+
+        <span>Student Management System</span>
+
+        <small>Wipro TalentNext - Full Stack Development</small>
+
+    </div>
+
+    <span class="spacer"></span>
+
+    <span class="admin">Admin Portal</span>
+
+</mat-toolbar>
+
+<mat-sidenav-container class="layout">
+
+    <mat-sidenav
+        #sidenav
+        mode="side"
+        opened
+        class="sidebar">
+
+        <div class="sidebar-title">
+
+            STUDENT PORTAL
+
+        </div>
+
+        <a mat-button
+            routerLink="/dashboard"
+            routerLinkActive="active">
+
+            Dashboard
+
+        </a>
+
+        <a mat-button
+            routerLink="/students"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{exact: true}">
+
+            Student Records
+
+        </a>
+
+        <a mat-button
+            routerLink="/material-student"
+            routerLinkActive="active">
+
+            Register Student
+
+        </a>
+
+        <div class="sidebar-title">
+
+            ANGULAR FORMS
+
+        </div>
+
+        <a mat-button
+            routerLink="/add-student"
+            routerLinkActive="active">
+
+            Template-Driven Form
+
+        </a>
+
+        <a mat-button
+            routerLink="/reactive-student"
+            routerLinkActive="active">
+
+            Reactive Form
+
+        </a>
+
+        <div class="sidebar-title">
+
+            LEARNING
+
+        </div>
+
+        <a mat-button
+            routerLink="/home"
+            routerLinkActive="active">
+
+            Previous Exercises
+
+        </a>
+
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+
+        <main class="content">
+
+            <router-outlet></router-outlet>
+
+        </main>
+
+        <footer>
+
+            © 2026 Shaik Abdul Kalam Azaad |
+            Wipro TalentNext
+
+        </footer>
+
+    </mat-sidenav-content>
+
+</mat-sidenav-container>

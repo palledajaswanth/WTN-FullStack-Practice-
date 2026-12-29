@@ -1,0 +1,76 @@
+.page {
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    color: #1e3a8a;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #64748b;
+}
+
+.form-card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    border-top: 5px solid #2563eb;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+mat-form-field {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.form-status {
+    background: #f1f5f9;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.valid {
+    color: #16a34a;
+}
+
+.invalid {
+    color: #dc2626;
+}
+
+.error-message {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.loading {
+    color: #2563eb;
+}
+
+input[readonly] {
+    color: #64748b;
+    cursor: not-allowed;
+}
