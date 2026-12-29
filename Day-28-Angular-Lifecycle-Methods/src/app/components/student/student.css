@@ -1,0 +1,231 @@
+.student-section {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    color: #1e3a8a;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.binding-description {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.profile-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.student-card,
+.edit-card,
+.concepts-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    border-top: 5px solid #2563eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.student-avatar {
+    width: 85px;
+    height: 85px;
+    background-color: #dbeafe;
+    color: #1e3a8a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.student-card h3 {
+    color: #1e3a8a;
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.student-details p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 13px 0;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+    overflow-wrap: anywhere;
+}
+
+.student-details strong {
+    color: #334155;
+}
+
+.result {
+    font-weight: bold;
+}
+
+.edit-card h3,
+.concepts-card h3 {
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
+
+.form-description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    color: #334155;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: white;
+    color: #334155;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid #bfdbfe;
+    border-color: #2563eb;
+}
+
+.form-group input:disabled,
+.form-group select:disabled,
+.form-group input:read-only {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+.profile-actions,
+.form-actions,
+.marks-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+button:hover:not(:disabled) {
+    opacity: 0.85;
+}
+
+button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.primary-button {
+    background-color: #2563eb;
+}
+
+.secondary-button {
+    background-color: #475569;
+}
+
+.increase-button,
+.save-button {
+    background-color: #16a34a;
+}
+
+.decrease-button {
+    background-color: #dc2626;
+}
+
+.reset-button {
+    background-color: #d97706;
+}
+
+.message {
+    margin-top: 20px;
+    background-color: #dbeafe;
+    color: #1e3a8a;
+    padding: 12px;
+    border-radius: 6px;
+    line-height: 1.5;
+}
+
+.concepts-card {
+    margin-top: 25px;
+}
+
+.concept-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.concept {
+    background-color: #eff6ff;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.concept h4 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.concept p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .profile-container {
+        grid-template-columns: 1fr;
+    }
+
+    .concept-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .concept-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .student-card,
+    .edit-card {
+        padding: 18px;
+    }
+}

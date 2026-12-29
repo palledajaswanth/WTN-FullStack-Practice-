@@ -1,0 +1,64 @@
+<div class="student-card"
+     [class.selected]="isSelected">
+
+    <div class="avatar">
+        {{ student.studentName.charAt(0) }}
+    </div>
+
+    <h3>{{ student.studentName }}</h3>
+
+    <span class="department">
+        {{ student.department }}
+    </span>
+
+    <div class="student-details">
+
+        <p>
+            <strong>Student ID:</strong>
+            {{ student.studentId }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ student.email }}
+        </p>
+
+        <p>
+            <strong>Marks:</strong>
+            {{ student.marks }}
+        </p>
+
+        <p>
+            <strong>Grade:</strong>
+            {{ getGrade(student.marks) }}
+        </p>
+
+    </div>
+
+    <div class="marks-track">
+
+        <div class="marks-progress"
+             [style.width.%]="student.marks"
+             [style.background-color]="
+                student.marks >= 40 ? '#16a34a' : '#dc2626'
+             ">
+        </div>
+
+    </div>
+
+    <p class="result"
+       [class.pass]="student.marks >= 40"
+       [class.fail]="student.marks < 40">
+
+        {{ student.marks >= 40 ? 'PASS' : 'FAIL' }}
+
+    </p>
+
+    <button (click)="selectStudent()"
+            [disabled]="isSelected">
+
+        {{ isSelected ? 'Selected' : 'Select Student' }}
+
+    </button>
+
+</div>

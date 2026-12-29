@@ -1,0 +1,180 @@
+.communication-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    color: #1e3a8a;
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 28px;
+}
+
+.section-description {
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.communication-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.parent-card,
+.selection-card,
+.concepts-card {
+    background: white;
+    padding: 26px;
+    border-radius: 12px;
+    border-top: 4px solid #2563eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+h3 {
+    color: #1e3a8a;
+    margin-top: 0;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.current-student {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 8px;
+    margin: 20px 0;
+    color: #334155;
+}
+
+.current-student p {
+    margin: 14px 0;
+}
+
+.student-count {
+    color: #64748b;
+    text-align: center;
+}
+
+.navigation-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.navigation-buttons button {
+    flex: 1;
+}
+
+.selection-card {
+    margin-top: 24px;
+}
+
+.success-message {
+    background: #dcfce7;
+    color: #166534;
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+}
+
+.selected-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    color: #334155;
+    overflow-wrap: anywhere;
+}
+
+.clear-button {
+    background: #475569;
+    margin-top: 15px;
+}
+
+.clear-button:hover {
+    background: #334155;
+}
+
+.empty-message {
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 18px;
+    border-radius: 6px;
+}
+
+.cards-title {
+    margin-top: 40px;
+}
+
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.concepts-card {
+    margin-top: 30px;
+}
+
+.concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.concept {
+    background: #eff6ff;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.concept h4 {
+    color: #1e3a8a;
+    margin: 0 0 10px;
+}
+
+.concept p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+
+    .communication-grid,
+    .selected-details {
+        grid-template-columns: 1fr;
+    }
+
+    .concepts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .concepts-grid,
+    .student-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

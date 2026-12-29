@@ -1,0 +1,81 @@
+<div class="lifecycle-child">
+
+    <div class="child-header">
+
+        <h3>Lifecycle Child Component</h3>
+
+        <span class="active-badge">ACTIVE</span>
+
+    </div>
+
+    <p class="description">
+
+        This component implements all eight Angular
+        lifecycle methods.
+
+    </p>
+
+    <div class="student-details">
+
+        <h4>Received Student Information</h4>
+
+        <p>
+            <strong>Student ID:</strong>
+            {{ student.studentId }}
+        </p>
+
+        <p>
+            <strong>Name:</strong>
+            {{ student.studentName }}
+        </p>
+
+        <p>
+            <strong>Department:</strong>
+            {{ student.department }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ student.email }}
+        </p>
+
+        <p>
+            <strong>Marks:</strong>
+            {{ student.marks }}
+        </p>
+
+    </div>
+
+    <div class="timer-card">
+
+        <h4>Component Lifetime</h4>
+
+        <div class="timer-value">
+
+            {{ elapsedSeconds() }} seconds
+
+        </div>
+
+        <p>
+            Timer initialized using ngOnInit()
+            and cleaned up using ngOnDestroy().
+        </p>
+
+    </div>
+
+    <div class="projected-content">
+
+        <h4>Projected Content</h4>
+
+        <ng-content></ng-content>
+
+    </div>
+
+    <div class="console-message">
+
+        Open the browser console using F12 to observe
+        lifecycle method execution.
+
+    </div>
+
+</div>
